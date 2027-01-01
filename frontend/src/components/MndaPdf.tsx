@@ -17,12 +17,13 @@ export function registerPdfFonts(baseUrl: string) {
 }
 
 /**
- * Lets long words such as email addresses wrap instead of running off the page.
+ * Lets long words such as email addresses wrap instead of overflowing. 18 of the
+ * widest characters fit in a signature table column, the narrowest space we fill.
  * Breaks never add a hyphen, which would alter a name or an address.
  */
 export function breakLongWord(word: string) {
-  if (word.length <= 30) return [word];
-  const parts = word.match(/[^@./_]{1,20}[@./_]*|[@./_]+/g) ?? [word];
+  if (word.length <= 18) return [word];
+  const parts = word.match(/[^@./_]{1,6}[@./_]*|[@./_]+/g) ?? [word];
   return parts.map((string) => ({ string, hyphen: null }));
 }
 
@@ -39,7 +40,7 @@ const styles = StyleSheet.create({
     paddingBottom: 50,
     paddingHorizontal: 60,
   },
-  title: { fontSize: 17, fontWeight: 700, marginBottom: 12 },
+  title: { fontSize: 17, lineHeight: 1.3, fontWeight: 700, marginBottom: 8 },
   heading: { fontSize: 11, fontWeight: 700, marginTop: 7, marginBottom: 1 },
   hint: { fontSize: 8, color: "#555" },
   paragraph: { marginTop: 2 },

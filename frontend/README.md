@@ -18,4 +18,5 @@ npm run build
 
 The cover page wording lives in `src/lib/mnda/document.ts`; tests check it against `../templates/Mutual-NDA-coverpage.md`.
 
-The PDF uses Noto Serif (`public/fonts`, SIL Open Font License), which covers Latin, Greek and Cyrillic. The form rejects other scripts.
+The PDF uses Noto Serif (`public/fonts`, SIL Open Font License), which covers Latin, Greek and Cyrillic.
+The form rejects any character the font lacks, using `src/lib/mnda/fontCoverage.ts`. After changing the font, run `npm run generate:font-coverage`.

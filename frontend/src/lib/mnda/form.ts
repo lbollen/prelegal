@@ -1,3 +1,5 @@
+import { FONT_COVERAGE } from "./fontCoverage";
+
 export interface PartyDetails {
   company: string;
   signatoryName: string;
@@ -29,7 +31,6 @@ const MAX_YEARS = 99;
 
 const REQUIRED_FIELD_LABELS = {
   purpose: "Purpose",
-  effectiveDate: "Effective date",
   governingLaw: "Governing law",
   jurisdiction: "Jurisdiction",
 } as const;
@@ -41,10 +42,14 @@ const PARTY_FIELD_LABELS: Record<keyof PartyDetails, string> = {
   noticeAddress: "Notice address",
 };
 
-// The PDF font covers Latin, Greek and Cyrillic. Anything else would be
-// silently dropped from the downloaded agreement, so it is rejected instead.
-const UNSUPPORTED_CHARACTER =
-  /[^\p{Script=Latin}\p{Script=Greek}\p{Script=Cyrillic}\p{Script=Common}\p{Script=Inherited}]|\p{Emoji_Presentation}/u;
+// The signature block must stay on one page, so its contents are limited to
+// what fits even when set in the widest characters.
+const MAX_PARTY_FIELD_LENGTH = 120;
+const MAX_NOTICE_ADDRESS_LENGTH = 200;
+const MAX_NOTICE_ADDRESS_LINES = 6;
+
+export const MIN_EFFECTIVE_DATE = "2000-01-01";
+export const MAX_EFFECTIVE_DATE = "2099-12-31";
 
 const emptyParty = (): PartyDetails => ({
   company: "",
@@ -81,10 +86,44 @@ export function isValidYears(value: string): boolean {
   return /^\d+$/.test(value) && Number(value) >= 1 && Number(value) <= MAX_YEARS;
 }
 
+/** Characters the PDF font has no glyph for; they would be garbled or missing in the agreement. */
+function unsupportedCharacters(value: string): string[] {
+  const unsupported = [...value].filter((character) => {
+    const codePoint = character.codePointAt(0)!;
+    return (
+      !/[\t\r\n]/.test(character) &&
+      !FONT_COVERAGE.some(([start, end]) => codePoint >= start && codePoint <= end)
+    );
+  });
+  return [...new Set(unsupported)];
+}
+
 function checkText(value: string, label: string): string | undefined {
   if (!value.trim()) return `${label} is required.`;
-  if (UNSUPPORTED_CHARACTER.test(value)) {
-    return `${label} contains characters the PDF can't display.`;
+  const unsupported = unsupportedCharacters(value);
+  if (unsupported.length > 0) {
+    return `${label} contains characters the PDF can't display: ${unsupported.slice(0, 5).join(" ")}`;
+  }
+}
+
+function checkPartyField(value: string, field: keyof PartyDetails): string | undefined {
+  const label = PARTY_FIELD_LABELS[field];
+  const isAddress = field === "noticeAddress";
+  const maxLength = isAddress ? MAX_NOTICE_ADDRESS_LENGTH : MAX_PARTY_FIELD_LENGTH;
+  const text = value.trim();
+  if (text.length > maxLength) return `${label} must be at most ${maxLength} characters.`;
+  if (isAddress && text.split("\n").length > MAX_NOTICE_ADDRESS_LINES) {
+    return `${label} must be at most ${MAX_NOTICE_ADDRESS_LINES} lines.`;
+  }
+  return checkText(value, label);
+}
+
+function checkEffectiveDate(value: string): string | undefined {
+  if (!value) return "Effective date is required.";
+  const isRealDate = /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value));
+  // ISO dates of equal length sort chronologically as strings.
+  if (!isRealDate || value < MIN_EFFECTIVE_DATE || value > MAX_EFFECTIVE_DATE) {
+    return "Enter a date with a year from 2000 to 2099.";
   }
 }
 
@@ -98,9 +137,10 @@ export function validateForm(form: MndaForm): FormErrors {
   for (const path of Object.keys(REQUIRED_FIELD_LABELS) as (keyof typeof REQUIRED_FIELD_LABELS)[]) {
     set(path, checkText(form[path], REQUIRED_FIELD_LABELS[path]));
   }
+  set("effectiveDate", checkEffectiveDate(form.effectiveDate));
   for (const party of ["party1", "party2"] as const) {
     for (const field of Object.keys(PARTY_FIELD_LABELS) as (keyof PartyDetails)[]) {
-      set(`${party}.${field}`, checkText(form[party][field], PARTY_FIELD_LABELS[field]));
+      set(`${party}.${field}`, checkPartyField(form[party][field], field));
     }
   }
   if (form.modifications.trim()) {

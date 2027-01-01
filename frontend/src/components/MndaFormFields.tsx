@@ -1,4 +1,11 @@
-import type { FormErrors, MndaForm, PartyDetails, PartyKey } from "@/lib/mnda/form";
+import {
+  MAX_EFFECTIVE_DATE,
+  MIN_EFFECTIVE_DATE,
+  type FormErrors,
+  type MndaForm,
+  type PartyDetails,
+  type PartyKey,
+} from "@/lib/mnda/form";
 import { US_STATES } from "@/lib/mnda/usStates";
 import { SelectField, TermField, TextAreaField, TextField } from "./fields";
 
@@ -40,6 +47,8 @@ export function MndaFormFields(props: Props) {
         />
         <TextField
           type="date"
+          min={MIN_EFFECTIVE_DATE}
+          max={MAX_EFFECTIVE_DATE}
           label="Effective date"
           value={form.effectiveDate}
           error={errors.effectiveDate}

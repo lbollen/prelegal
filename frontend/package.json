@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "vitest run"
+    "test": "vitest run",
+    "generate:font-coverage": "node scripts/generate-font-coverage.mjs"
   },
   "dependencies": {
     "@react-pdf/renderer": "^4.9.2",
@@ -17,11 +18,14 @@
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
+    "@types/fontkit": "^2.0.9",
     "@types/node": "^24.19.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "fontkit": "^3.1.1",
+    "pdfjs-dist": "^6.5.438",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
     "vitest": "^5.1.2"

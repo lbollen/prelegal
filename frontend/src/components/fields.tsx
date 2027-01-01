@@ -58,13 +58,20 @@ function FieldShell({
   );
 }
 
-export function TextField({ type = "text", ...props }: FieldProps & { type?: "text" | "date" }) {
+export function TextField({
+  type = "text",
+  min,
+  max,
+  ...props
+}: FieldProps & { type?: "text" | "date"; min?: string; max?: string }) {
   const { id, message, controlProps } = useFieldState(props);
   return (
     <FieldShell id={id} label={props.label} hint={props.hint} message={message}>
       <input
         {...controlProps}
         type={type}
+        min={min}
+        max={max}
         value={props.value}
         placeholder={props.placeholder}
         onChange={(event) => props.onChange(event.target.value)}
