@@ -1,0 +1,93 @@
+# ---- Secrets & environment ----
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+
+# ---- Python / FastAPI ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Packaging
+# (lib/ is deliberately not ignored: Next.js projects keep source code there)
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+pip-log.txt
+
+# Testing, linting & type checking
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.tox/
+.nox/
+.hypothesis/
+.mypy_cache/
+.ruff_cache/
+.pyright/
+.ipynb_checkpoints/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.sqlite3-journal
+
+# ---- Node / Next.js ----
+node_modules/
+.next/
+out/
+.vercel/
+.turbo/
+*.tsbuildinfo
+next-env.d.ts
+.eslintcache
+.npm/
+
+# Yarn
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# Testing
+coverage/
+playwright-report/
+test-results/
+
+# ---- Logs & temp files ----
+logs/
+*.log
+*.pid
+tmp/
+
+# ---- Docker ----
+docker-compose.override.yml
+
+# ---- Editors & tools ----
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+*.swo
+.claude/settings.local.json
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
