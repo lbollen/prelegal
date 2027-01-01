@@ -6,7 +6,17 @@ A platform for drafting common legal agreements.
 
 🚧 **In progress.** This project is under active development and is expected to be completed by 8 January 2027.
 
-Setup and usage instructions will be added here once there is code to document.
+The first prototype creates a Mutual NDA: fill in a form, preview the agreement and download it as a PDF.
+
+## Getting started
+
+```sh
+cd frontend
+npm install
+npm run dev
+```
+
+Then open http://localhost:3000. See [`frontend/README.md`](frontend/README.md) for more.
 
 ## License
 
