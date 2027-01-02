@@ -51,10 +51,10 @@ def test_emails_are_unique_regardless_of_case(settings: Settings):
 def test_serves_the_frontend(settings: Settings):
     with TestClient(create_app(settings)) as client:
         assert client.get("/").text == "login page"
-        assert client.get("/nda/").text == "nda page"
-        redirect = client.get("/nda", follow_redirects=False)
+        assert client.get("/draft/").text == "draft page"
+        redirect = client.get("/draft", follow_redirects=False)
         assert redirect.is_redirect
-        assert redirect.headers["location"].endswith("/nda/")
+        assert redirect.headers["location"].endswith("/draft/")
 
 
 def test_unknown_pages_get_the_frontend_404(settings: Settings):

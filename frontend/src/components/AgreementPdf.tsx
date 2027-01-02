@@ -1,6 +1,6 @@
 import { Document, Font, Link, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
-import type { Choice, MndaDocument, SignatureRow } from "@/lib/mnda/document";
-import type { Inline } from "@/lib/mnda/standardTerms";
+import type { Agreement, Choice, SignatureRow } from "@/lib/documents/agreement";
+import type { Clause, Inline } from "@/lib/documents/terms";
 
 const FONT_FAMILY = "Noto Serif";
 
@@ -26,6 +26,8 @@ export function breakLongWord(word: string) {
   const parts = word.match(/[^@./_]{1,6}[@./_]*|[@./_]+/g) ?? [word];
   return parts.map((string) => ({ string, hyphen: null }));
 }
+
+const CLAUSE_INDENT = 14;
 
 const BORDER = "0.75pt solid #444";
 
@@ -65,7 +67,7 @@ const styles = StyleSheet.create({
   cell: { flex: 1, padding: 3.5, borderRight: BORDER, borderBottom: BORDER },
   labelCell: { flex: 0.6 },
   clause: { flexDirection: "row", marginBottom: 7 },
-  clauseNumber: { width: 22 },
+  clauseNumber: { width: 28 },
   attribution: { fontSize: 8, color: "#555", marginTop: 8 },
   pageNumber: {
     position: "absolute",
@@ -86,7 +88,7 @@ function Runs({ content }: { content: Inline[] }) {
         {run.text}
       </Link>
     ) : (
-      <Text key={index} style={run.style === "bold" ? styles.bold : {}}>
+      <Text key={index} style={run.bold ? styles.bold : {}}>
         {run.text}
       </Text>
     ),
@@ -117,6 +119,21 @@ function SignatureTableRow({ row }: { row: SignatureRow }) {
   );
 }
 
+function ClauseRow({ clause }: { clause: Clause }) {
+  return (
+    // Keeps a section title with at least the start of the clause after it.
+    <View
+      style={[styles.clause, { marginLeft: clause.depth * CLAUSE_INDENT }]}
+      minPresenceAhead={clause.depth === 0 ? 40 : 0}
+    >
+      <Text style={styles.clauseNumber}>{clause.number}</Text>
+      <Text style={styles.fill}>
+        <Runs content={clause.content} />
+      </Text>
+    </View>
+  );
+}
+
 function PageNumber() {
   return (
     <Text
@@ -127,17 +144,17 @@ function PageNumber() {
   );
 }
 
-export function MndaPdf({ mnda }: { mnda: MndaDocument }) {
+export function AgreementPdf({ agreement }: { agreement: Agreement }) {
   return (
-    <Document title={mnda.title} language="en-US">
+    <Document title={agreement.title} language="en-US">
       <Page size="LETTER" style={styles.page}>
-        <Text style={styles.title}>{mnda.title}</Text>
-        <Text style={styles.heading}>{mnda.introTitle}</Text>
+        <Text style={styles.title}>{agreement.title}</Text>
+        <Text style={styles.heading}>{agreement.introTitle}</Text>
         <Text style={styles.paragraph}>
-          <Runs content={mnda.intro} />
+          <Runs content={agreement.intro} />
         </Text>
 
-        {mnda.sections.map((section) => (
+        {agreement.sections.map((section) => (
           <View key={section.title}>
             <Text style={styles.heading} minPresenceAhead={30}>
               {section.title}
@@ -155,38 +172,35 @@ export function MndaPdf({ mnda }: { mnda: MndaDocument }) {
         ))}
 
         <View style={styles.signing} wrap={false}>
-          <Text>{mnda.signingStatement}</Text>
+          <Text>{agreement.signingStatement}</Text>
           <View style={styles.table}>
             <View style={styles.row}>
               <Text style={[styles.cell, styles.labelCell]} />
-              <Text style={[styles.cell, styles.bold]}>PARTY 1</Text>
-              <Text style={[styles.cell, styles.bold]}>PARTY 2</Text>
+              <Text style={[styles.cell, styles.bold]}>{agreement.partyHeadings[0]}</Text>
+              <Text style={[styles.cell, styles.bold]}>{agreement.partyHeadings[1]}</Text>
             </View>
-            {mnda.signatureRows.map((row) => (
+            {agreement.signatureRows.map((row) => (
               <SignatureTableRow key={row.label} row={row} />
             ))}
           </View>
         </View>
 
         <Text style={styles.attribution}>
-          <Runs content={mnda.attribution} />
+          <Runs content={agreement.attribution} />
         </Text>
         <PageNumber />
       </Page>
 
       <Page size="LETTER" style={styles.page}>
-        <Text style={styles.title}>{mnda.standardTerms.title}</Text>
-        {mnda.standardTerms.clauses.map((clause) => (
-          <View key={clause.number} style={styles.clause} wrap={false}>
-            <Text style={styles.clauseNumber}>{clause.number}.</Text>
-            <Text style={styles.fill}>
-              <Runs content={clause.content} />
-            </Text>
-          </View>
+        <Text style={styles.title}>{agreement.standardTerms.title}</Text>
+        {agreement.standardTerms.clauses.map((clause, index) => (
+          <ClauseRow key={index} clause={clause} />
         ))}
-        <Text style={styles.attribution}>
-          <Runs content={mnda.standardTerms.attribution} />
-        </Text>
+        {agreement.standardTerms.attribution && (
+          <Text style={styles.attribution}>
+            <Runs content={agreement.standardTerms.attribution} />
+          </Text>
+        )}
         <PageNumber />
       </Page>
     </Document>

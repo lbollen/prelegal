@@ -1,0 +1,111 @@
+{
+  "template": "Mutual-NDA.md",
+  "parties": ["Party 1", "Party 2"],
+  "notes": "The user's own side is Party 1, unless they say otherwise.",
+  "fields": [
+    {
+      "key": "purpose",
+      "label": "Purpose",
+      "default": "Evaluating whether to enter into a business relationship with the other party.",
+      "guide": "How confidential information may be used"
+    },
+    {
+      "key": "effectiveDate",
+      "label": "Effective Date",
+      "type": "date",
+      "default": "today",
+      "guide": "When the agreement starts"
+    },
+    {
+      "key": "mndaTerm",
+      "label": "MNDA Term",
+      "type": "choice",
+      "default": "fixed",
+      "options": [
+        { "value": "fixed", "text": "Expires {mndaTermYears} from Effective Date." },
+        {
+          "value": "untilTerminated",
+          "text": "Continues until terminated in accordance with the terms of the MNDA."
+        }
+      ],
+      "guide": "How long the agreement lasts"
+    },
+    {
+      "key": "mndaTermYears",
+      "label": "Number of years of the MNDA Term",
+      "type": "years",
+      "default": "1",
+      "placeholder": "number of years",
+      "when": { "field": "mndaTerm", "is": "fixed" },
+      "guide": "Only for a fixed MNDA Term"
+    },
+    {
+      "key": "confidentialityTerm",
+      "label": "Term of Confidentiality",
+      "type": "choice",
+      "default": "fixed",
+      "options": [
+        {
+          "value": "fixed",
+          "text": "{confidentialityTermYears} from Effective Date, but in the case of trade secrets until Confidential Information is no longer considered a trade secret under applicable laws."
+        },
+        { "value": "perpetual", "text": "In perpetuity." }
+      ],
+      "guide": "How long confidential information stays protected"
+    },
+    {
+      "key": "confidentialityTermYears",
+      "label": "Number of years of the Term of Confidentiality",
+      "type": "years",
+      "default": "1",
+      "placeholder": "number of years",
+      "when": { "field": "confidentialityTerm", "is": "fixed" },
+      "guide": "Only for a fixed Term of Confidentiality"
+    },
+    {
+      "key": "governingLaw",
+      "label": "Governing Law",
+      "type": "usState",
+      "placeholder": "State",
+      "guide": "The US state whose laws govern the agreement"
+    },
+    {
+      "key": "jurisdiction",
+      "label": "Jurisdiction",
+      "placeholder": "City or county and state",
+      "guide": "The city or county and state whose courts hear disputes, e.g. New Castle, DE"
+    },
+    {
+      "key": "modifications",
+      "label": "MNDA Modifications",
+      "emptyText": "None.",
+      "optional": true,
+      "guide": "Changes to the standard terms, always as the complete text"
+    }
+  ],
+  "coverPage": {
+    "introTitle": "Using this Mutual Non-Disclosure Agreement",
+    "intro": "This Mutual Non-Disclosure Agreement (the “MNDA”) consists of: (1) this Cover Page (“**Cover Page**”) and (2) the Common Paper Mutual NDA Standard Terms Version 1.1 (“**Standard Terms**”) identical to those posted at [commonpaper.com/standards/mutual-nda/1.1](https://commonpaper.com/standards/mutual-nda/1.1). Any modifications of the Standard Terms should be made on the Cover Page, which will control over conflicts with the Standard Terms.",
+    "sections": [
+      {
+        "title": "Purpose",
+        "hint": "How Confidential Information may be used",
+        "paragraphs": ["{purpose}"]
+      },
+      { "title": "Effective Date", "paragraphs": ["{effectiveDate}"] },
+      { "title": "MNDA Term", "hint": "The length of this MNDA", "choice": "mndaTerm" },
+      {
+        "title": "Term of Confidentiality",
+        "hint": "How long Confidential Information is protected",
+        "choice": "confidentialityTerm"
+      },
+      {
+        "title": "Governing Law & Jurisdiction",
+        "paragraphs": ["Governing Law: {governingLaw}", "Jurisdiction: {jurisdiction}"]
+      },
+      { "title": "MNDA Modifications", "paragraphs": ["{modifications}"] }
+    ],
+    "signingStatement": "By signing this Cover Page, each party agrees to enter into this MNDA as of the Effective Date.",
+    "attribution": "Common Paper Mutual Non-Disclosure Agreement (Version 1.1) free to use under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)."
+  }
+}

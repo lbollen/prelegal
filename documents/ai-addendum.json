@@ -1,0 +1,50 @@
+{
+  "template": "AI-Addendum.md",
+  "parties": ["Provider", "Customer"],
+  "notes": "The addendum supplements another agreement about a product with AI features.",
+  "fields": [
+    {
+      "key": "agreement",
+      "label": "Agreement",
+      "guide": "The existing agreement between the same parties that this document belongs to, with its name and date"
+    },
+    {
+      "key": "effectiveDate",
+      "label": "Effective Date",
+      "type": "date",
+      "default": "today",
+      "guide": "When the agreement starts"
+    },
+    {
+      "key": "trainingData",
+      "label": "Training Data",
+      "optional": true,
+      "guide": "Customer data that the Provider may use to train AI models. None means that it may not train on the Customer's inputs or outputs"
+    },
+    {
+      "key": "trainingPurposes",
+      "label": "Training Purposes",
+      "when": { "field": "trainingData" },
+      "guide": "What the Training Data may be used for, e.g. improving the Provider's own models"
+    },
+    {
+      "key": "trainingRestrictions",
+      "label": "Training Restrictions",
+      "when": { "field": "trainingData" },
+      "optional": true,
+      "guide": "Limits on that training, e.g. no personal data"
+    },
+    {
+      "key": "improvementRestrictions",
+      "label": "Improvement Restrictions",
+      "optional": true,
+      "guide": "Limits on using inputs and outputs to improve the product in other ways than training"
+    },
+    {
+      "key": "modifications",
+      "label": "Modifications to the Standard Terms",
+      "optional": true,
+      "guide": "Changes to the standard terms, always as the complete text"
+    }
+  ]
+}

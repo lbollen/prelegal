@@ -36,10 +36,11 @@ trap '"$scripts/stop-mac.sh"' EXIT
 
 expect_text /api/health '{"status":"ok"}'
 expect_text / 'Sign in'
-expect_text /nda/ 'Mutual NDA creator'
+expect_text /draft/ 'Draft an agreement'
+expect_text /draft/ 'Professional Services Agreement'
 expect_status 200 /fonts/NotoSerif-Regular.ttf
-script="$(curl -fs "$url/nda/" | grep -oE '/_next/static/[^"\\]+\.js' | head -n 1 || true)"
-[[ -n "$script" ]] || fail "/nda/ loads no scripts"
+script="$(curl -fs "$url/draft/" | grep -oE '/_next/static/[^"\\]+\.js' | head -n 1 || true)"
+[[ -n "$script" ]] || fail "/draft/ loads no scripts"
 expect_status 200 "$script"
 expect_status 404 /nope
 expect_status 404 /api/nope

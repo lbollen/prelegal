@@ -1,10 +1,12 @@
-# The build context is the repo root: the frontend reads ../templates while building.
+# The build context is the repo root: both parts read files outside their own directory.
 FROM node:24-slim AS frontend
 WORKDIR /app/frontend
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci
 COPY frontend/ ./
+COPY catalog.json /app/
+COPY documents/ /app/documents/
 COPY templates/ /app/templates/
 RUN npm run build
 
@@ -15,6 +17,8 @@ ENV PYTHONUNBUFFERED=1 UV_COMPILE_BYTECODE=1 UV_PYTHON_DOWNLOADS=never
 COPY backend/pyproject.toml backend/uv.lock ./
 RUN uv sync --locked --no-dev --no-cache
 COPY backend/app ./app
+COPY catalog.json /app/
+COPY documents/ /app/documents/
 COPY --from=frontend /app/frontend/out /app/static
 RUN useradd --system app && mkdir /app/data && chown app /app/data
 ENV PRELEGAL_STATIC_DIR=/app/static PRELEGAL_DATABASE_PATH=/app/data/prelegal.db

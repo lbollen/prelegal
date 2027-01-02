@@ -3,8 +3,9 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from app.config import Settings, load_settings
+from app.config import REPO_ROOT, Settings, load_settings
 from app.db import init_db
+from app.documents import load_documents
 from app.routers import chat, health
 from app.static import FrontendFiles
 
@@ -25,6 +26,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         redoc_url=None,
     )
     app.state.settings = settings
+    app.state.documents = load_documents(REPO_ROOT)
     app.include_router(health.router, prefix="/api")
     app.include_router(chat.router, prefix="/api")
 

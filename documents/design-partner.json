@@ -1,0 +1,50 @@
+{
+  "template": "design-partner-agreement.md",
+  "parties": ["Provider", "Partner"],
+  "fields": [
+    {
+      "key": "product",
+      "label": "Product",
+      "guide": "The product in development that the Partner gets early access to"
+    },
+    {
+      "key": "program",
+      "label": "Program",
+      "guide": "What the Partner takes part in, e.g. feedback calls every two weeks and beta testing"
+    },
+    {
+      "key": "effectiveDate",
+      "label": "Effective Date",
+      "type": "date",
+      "default": "today",
+      "guide": "When the agreement starts"
+    },
+    {
+      "key": "term",
+      "label": "Term",
+      "guide": "How long the agreement and early access last, e.g. 6 months"
+    },
+    {
+      "key": "fees",
+      "label": "Fees",
+      "optional": true,
+      "guide": "What the Partner pays, if anything"
+    },
+    {
+      "key": "governingLaw",
+      "label": "Governing Law",
+      "guide": "The state or country whose laws govern the agreement, e.g. Delaware"
+    },
+    {
+      "key": "chosenCourts",
+      "label": "Chosen Courts",
+      "guide": "The courts that hear disputes, e.g. the state and federal courts in New Castle County, Delaware"
+    },
+    {
+      "key": "modifications",
+      "label": "Modifications to the Standard Terms",
+      "optional": true,
+      "guide": "Changes to the standard terms, always as the complete text"
+    }
+  ]
+}
