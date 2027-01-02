@@ -43,6 +43,9 @@ script="$(curl -fs "$url/nda/" | grep -oE '/_next/static/[^"\\]+\.js' | head -n 
 expect_status 200 "$script"
 expect_status 404 /nope
 expect_status 404 /api/nope
+# An invalid request, so that no LLM call is made even if .env has an API key.
+status="$(curl -s -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' -d '{}' "$url/api/chat")"
+[[ "$status" == 422 ]] || fail "/api/chat returned $status, expected 422"
 
 compose exec -T app sh -c '! command -v node && [ -z "$(find /app -name ".env*" -not -path "*/.venv/*")" ]' ||
   fail "the image contains Node or an .env file"

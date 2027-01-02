@@ -81,4 +81,11 @@ def test_runs_without_a_built_frontend(settings: Settings, tmp_path: Path):
 def test_settings_come_from_the_environment(monkeypatch: pytest.MonkeyPatch):
     monkeypatch.setenv("PRELEGAL_DATABASE_PATH", "/data/test.db")
     monkeypatch.setenv("PRELEGAL_STATIC_DIR", "/static")
-    assert load_settings() == Settings(Path("/data/test.db"), Path("/static"))
+    monkeypatch.setenv("OPENROUTER_API_KEY", "secret")
+    assert load_settings() == Settings(Path("/data/test.db"), Path("/static"), "secret")
+    assert "secret" not in repr(load_settings())
+
+
+def test_a_blank_api_key_counts_as_missing(monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "")
+    assert load_settings().openrouter_api_key is None

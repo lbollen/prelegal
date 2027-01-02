@@ -5,7 +5,7 @@ from fastapi import FastAPI
 
 from app.config import Settings, load_settings
 from app.db import init_db
-from app.routers import health
+from app.routers import chat, health
 from app.static import FrontendFiles
 
 
@@ -26,6 +26,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     app.state.settings = settings
     app.include_router(health.router, prefix="/api")
+    app.include_router(chat.router, prefix="/api")
 
     # Absent when only the API is being developed. Mounted last, as it matches every path.
     if settings.static_dir.is_dir():

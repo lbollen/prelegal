@@ -110,6 +110,7 @@ describe("buildMndaDocument", () => {
   it("formats dates and file names", () => {
     expect(formatDate("2028-02-29")).toBe("February 29, 2028");
     expect(formatDate("")).toBe("");
+    expect(formatDate("2027-02-30")).toBe("");
     expect(mndaFileName(completeForm())).toBe("Mutual-NDA-Acme-Inc-Globex.pdf");
   });
 });
@@ -129,12 +130,22 @@ describe("validateForm", () => {
     expect(validateForm(completeForm({ purpose: `a ${symbol} b` })).purpose).toContain(symbol);
   });
 
-  it.each(["", "20270-01-05", "0027-01-05", "1999-12-31", "2100-01-01", "2027-13-01"])(
+  it.each(["", "20270-01-05", "0027-01-05", "1999-12-31", "2100-01-01", "2027-13-01", "2027-02-30", "2027-02-29"])(
     "rejects the effective date %j",
     (effectiveDate) => {
       expect(validateForm(completeForm({ effectiveDate }))).toHaveProperty("effectiveDate");
     },
   );
+
+  it.each(["DE", "delaware", "England"])("rejects %s, which is not the name of a US state", (governingLaw) => {
+    expect(validateForm(completeForm({ governingLaw }))).toHaveProperty("governingLaw");
+  });
+
+  it("gives every error a distinct message that names the field", () => {
+    const messages = Object.values(validateForm(createDefaultForm(new Date())));
+    expect(new Set(messages).size).toBe(messages.length);
+    expect(messages).toContain("Party 2 notice address is required.");
+  });
 
   it("limits party details to what fits in the signature block", () => {
     const { party1 } = completeForm();

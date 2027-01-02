@@ -14,3 +14,13 @@ def settings(tmp_path: Path) -> Settings:
     (static_dir / "nda/index.html").write_text("nda page")
     (static_dir / "404.html").write_text("not found page")
     return Settings(database_path=tmp_path / "data/prelegal.db", static_dir=static_dir)
+
+
+@pytest.fixture(autouse=True)
+def no_llm_calls(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Tests must never spend money; those that need an answer replace this fake."""
+
+    def fail(**_: object) -> None:
+        pytest.fail("A test tried to call the LLM")
+
+    monkeypatch.setattr("app.llm.completion", fail)
