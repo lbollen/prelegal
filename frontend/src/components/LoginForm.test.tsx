@@ -25,7 +25,7 @@ describe("LoginForm", () => {
     fireEvent.change(screen.getByLabelText("Password"), { target: { value: password } });
     fireEvent.click(screen.getByRole("button", { name: "Sign in" }));
 
-    expect(push).toHaveBeenCalledExactlyOnceWith("/nda/");
+    expect(push).toHaveBeenCalledExactlyOnceWith("/draft/");
     expect(fetch).not.toHaveBeenCalled();
     expect(localStorage).toHaveLength(0);
     expect(sessionStorage).toHaveLength(0);

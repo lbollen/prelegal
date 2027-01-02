@@ -1,0 +1,93 @@
+{
+  "template": "DPA.md",
+  "parties": ["Provider", "Customer"],
+  "notes": "The Provider processes personal data for the Customer. A DPA supplements another agreement between them.",
+  "fields": [
+    {
+      "key": "agreement",
+      "label": "Agreement",
+      "guide": "The existing agreement between the same parties that this document belongs to, with its name and date"
+    },
+    {
+      "key": "subjectMatter",
+      "label": "Subject Matter of Processing",
+      "guide": "The service for which personal data is processed"
+    },
+    {
+      "key": "natureAndPurpose",
+      "label": "Nature and Purpose of Processing",
+      "guide": "What is done with the personal data and why, e.g. hosting and support"
+    },
+    {
+      "key": "durationOfProcessing",
+      "label": "Duration of Processing",
+      "guide": "How long personal data is processed, e.g. the term of the Agreement"
+    },
+    {
+      "key": "categoriesOfPersonalData",
+      "label": "Categories of Personal Data",
+      "guide": "Kinds of personal data, e.g. names, email addresses and usage logs"
+    },
+    {
+      "key": "categoriesOfDataSubjects",
+      "label": "Categories of Data Subjects",
+      "guide": "Kinds of people the data is about, e.g. the Customer's employees"
+    },
+    {
+      "key": "specialCategoryData",
+      "label": "Special Category Data",
+      "optional": true,
+      "guide": "Sensitive personal data under GDPR Article 9, such as health data. Always ask whether there is any"
+    },
+    {
+      "key": "specialCategorySafeguards",
+      "label": "Special Category Data Restrictions or Safeguards",
+      "when": { "field": "specialCategoryData" },
+      "guide": "Extra protection for the Special Category Data"
+    },
+    {
+      "key": "frequencyOfTransfer",
+      "label": "Frequency of Transfer",
+      "guide": "How often personal data is transferred, e.g. continuously"
+    },
+    {
+      "key": "approvedSubprocessors",
+      "label": "Approved Subprocessors",
+      "optional": true,
+      "guide": "Companies the Provider may share personal data with, each with its country and task. None means that the Provider may not use any"
+    },
+    {
+      "key": "securityMeasures",
+      "label": "Technical and Organizational Security Measures",
+      "guide": "How the Provider protects the personal data, e.g. encryption, access control and backups"
+    },
+    {
+      "key": "securityPolicy",
+      "label": "Security Policy",
+      "guide": "The security standard or policy the Provider is audited against, e.g. SOC 2 Type II"
+    },
+    {
+      "key": "securityContact",
+      "label": "Provider Security Contact",
+      "guide": "The email address for security questions to the Provider"
+    },
+    {
+      "key": "governingMemberState",
+      "label": "Governing Member State",
+      "optional": true,
+      "guide": "The EU member state whose law and courts apply to transfers of personal data out of the EEA. Needed if there are such transfers, so always ask"
+    },
+    {
+      "key": "supervisoryAuthority",
+      "label": "Competent Supervisory Authority",
+      "optional": true,
+      "guide": "The data protection authority for transfers out of the EEA. Needed if there are such transfers"
+    },
+    {
+      "key": "modifications",
+      "label": "Modifications to the Standard Terms",
+      "optional": true,
+      "guide": "Changes to the standard terms, always as the complete text"
+    }
+  ]
+}

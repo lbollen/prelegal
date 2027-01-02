@@ -1,14 +1,14 @@
-import type { MndaDocument } from "./document";
+import type { Agreement } from "./agreement";
 
 /** Generates the PDF in the browser and saves it; nothing is sent to a server. */
-export async function downloadMndaPdf(mnda: MndaDocument, fileName: string): Promise<void> {
+export async function downloadPdf(agreement: Agreement, fileName: string): Promise<void> {
   // Loaded on demand to keep the large PDF library out of the initial page load.
-  const [{ pdf }, { MndaPdf, registerPdfFonts }] = await Promise.all([
+  const [{ pdf }, { AgreementPdf, registerPdfFonts }] = await Promise.all([
     import("@react-pdf/renderer"),
-    import("@/components/MndaPdf"),
+    import("@/components/AgreementPdf"),
   ]);
   registerPdfFonts("/fonts");
-  const blob = await pdf(<MndaPdf mnda={mnda} />).toBlob();
+  const blob = await pdf(<AgreementPdf agreement={agreement} />).toBlob();
 
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");

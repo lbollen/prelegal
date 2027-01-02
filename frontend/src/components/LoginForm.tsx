@@ -16,7 +16,7 @@ export function LoginForm() {
 
   function handleSubmit(event: SubmitEvent) {
     event.preventDefault();
-    router.push("/nda/");
+    router.push("/draft/");
   }
 
   return (

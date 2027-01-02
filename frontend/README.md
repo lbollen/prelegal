@@ -1,6 +1,6 @@
 # Prelegal frontend
 
-A Next.js app with a placeholder login screen and a Mutual NDA creator, where an AI assistant fills in the agreement through a chat and the browser turns it into a PDF.
+A Next.js app with a placeholder login screen and a page for drafting agreements, where an AI assistant fills in the agreement through a chat and the browser turns it into a PDF.
 
 ```sh
 npm install
@@ -14,14 +14,14 @@ npm run build   # exports static files to out/, which the backend serves
 
 - `src/app/page.tsx` is the login screen. It lets everyone in, and neither checks, stores nor sends the details.
 - `src/app/(platform)/` holds the pages behind it, which share a header.
-- `src/app/(platform)/nda/page.tsx` reads the Standard Terms from `../templates/Mutual-NDA.md` at build time.
-- `src/components/MndaCreator.tsx` holds the conversation and the form. It sends both to `/api/chat`, and applies the changes that come back.
-- `src/lib/mnda/` holds the form data, validation, template parser and a format-independent document model.
-- `src/components/MndaPreview.tsx` and `MndaPdf.tsx` render that same model on screen and as a PDF.
+- `src/app/(platform)/draft/page.tsx` reads all documents at build time, from `../catalog.json`, `../documents` and `../templates`.
+- `src/components/DocumentCreator.tsx` holds the conversation and the drafts. It sends them to `/api/chat`, and applies the changes that come back. When the AI chooses a document, it asks again so that the AI can fill it in.
+- `src/lib/documents/` holds the template parser, values, validation and a format-independent model of the agreement, all driven by the definitions in `../documents`.
+- `src/components/AgreementPreview.tsx` and `AgreementPdf.tsx` render that same model on screen and as a PDF.
 
 The brand colours are defined in `src/app/globals.css`.
 
-The cover page wording lives in `src/lib/mnda/document.ts`; tests check it against `../templates/Mutual-NDA-coverpage.md`.
+The official cover page wording of the Mutual NDA lives in `../documents/mutual-nda.json`; tests check it against `../templates/Mutual-NDA-coverpage.md`. Other cover pages are generated in `src/lib/documents/agreement.ts`.
 
 The PDF uses Noto Serif (`public/fonts`, SIL Open Font License), which covers Latin, Greek and Cyrillic.
-Validation rejects any character the font lacks, using `src/lib/mnda/fontCoverage.ts`. After changing the font, run `npm run generate:font-coverage`.
+Validation rejects any character the font lacks, using `src/lib/documents/fontCoverage.ts`. After changing the font, run `npm run generate:font-coverage`.

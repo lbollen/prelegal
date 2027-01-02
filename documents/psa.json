@@ -1,0 +1,161 @@
+{
+  "template": "psa.md",
+  "parties": ["Provider", "Customer"],
+  "alsoServesAs": "Key Terms and Statement of Work (SOW)",
+  "fields": [
+    {
+      "key": "services",
+      "label": "Services",
+      "guide": "The professional services the Provider performs"
+    },
+    {
+      "key": "effectiveDate",
+      "label": "Effective Date",
+      "type": "date",
+      "default": "today",
+      "guide": "When the agreement starts"
+    },
+    {
+      "key": "sowTerm",
+      "label": "SOW Term",
+      "guide": "The period in which the services are performed, e.g. February 1 to July 31, 2027"
+    },
+    {
+      "key": "fees",
+      "label": "Fees",
+      "guide": "The price of the services, e.g. $150 per hour. U.S. Dollars unless another currency is given"
+    },
+    {
+      "key": "invoicing",
+      "label": "Invoicing",
+      "guide": "When the Provider sends invoices, e.g. monthly in arrears"
+    },
+    {
+      "key": "paymentPeriod",
+      "label": "Payment Period",
+      "guide": "How long the Customer has to pay an invoice, e.g. 30 days after receiving it"
+    },
+    {
+      "key": "deliverables",
+      "label": "Deliverables",
+      "aliases": ["Deliverable"],
+      "optional": true,
+      "guide": "What the Provider creates for the Customer, with any requirements it must meet"
+    },
+    {
+      "key": "timeOfAssignment",
+      "label": "Time of Assignment",
+      "when": { "field": "deliverables" },
+      "guide": "When the Customer becomes the owner of the Deliverables, e.g. when they are fully paid"
+    },
+    {
+      "key": "rejectionPeriod",
+      "label": "Rejection Period",
+      "when": { "field": "deliverables" },
+      "optional": true,
+      "guide": "How long the Customer has to reject a Deliverable if the Customer must approve them, e.g. 10 business days"
+    },
+    {
+      "key": "resubmissionPeriod",
+      "label": "Resubmission Period",
+      "when": { "field": "rejectionPeriod" },
+      "guide": "How long the Provider has to correct a rejected Deliverable, e.g. 10 business days"
+    },
+    {
+      "key": "thirdPartyMaterials",
+      "label": "Third-Party Materials",
+      "when": { "field": "deliverables" },
+      "optional": true,
+      "guide": "Materials of others that the Provider may include in the Deliverables. None means that it may not"
+    },
+    {
+      "key": "customerObligations",
+      "label": "Customer Obligations",
+      "optional": true,
+      "guide": "What the Customer must do, e.g. give access to systems"
+    },
+    {
+      "key": "customerPolicies",
+      "label": "Customer Policies",
+      "optional": true,
+      "guide": "Policies of the Customer that the Provider must follow"
+    },
+    {
+      "key": "securityPolicy",
+      "label": "Security Policy",
+      "optional": true,
+      "guide": "The security policy that the Provider follows"
+    },
+    {
+      "key": "insuranceMinimums",
+      "label": "Insurance Minimums",
+      "optional": true,
+      "guide": "The minimum insurance to be carried, e.g. $1,000,000 general liability"
+    },
+    {
+      "key": "generalCapAmount",
+      "label": "General Cap Amount",
+      "guide": "The most either party can be liable for, as an amount or a formula, e.g. the fees paid in the 12 months before the claim"
+    },
+    {
+      "key": "increasedClaims",
+      "label": "Increased Claims",
+      "optional": true,
+      "guide": "Kinds of claims with a higher liability cap, e.g. breach of confidentiality"
+    },
+    {
+      "key": "increasedCapAmount",
+      "label": "Increased Cap Amount",
+      "when": { "field": "increasedClaims" },
+      "guide": "The liability cap for the Increased Claims, e.g. 3 times the General Cap Amount"
+    },
+    {
+      "key": "unlimitedClaims",
+      "label": "Unlimited Claims",
+      "optional": true,
+      "guide": "Kinds of claims without any liability cap"
+    },
+    {
+      "key": "providerCoveredClaims",
+      "label": "Provider Covered Claims",
+      "aliases": ["Provider Covered Claim"],
+      "optional": true,
+      "guide": "Third-party claims that the Provider protects the Customer against, e.g. that its product or brand infringes intellectual property"
+    },
+    {
+      "key": "customerCoveredClaims",
+      "label": "Customer Covered Claims",
+      "aliases": ["Customer Covered Claim"],
+      "optional": true,
+      "guide": "Third-party claims that the Customer protects the Provider against"
+    },
+    {
+      "key": "additionalWarranties",
+      "label": "Additional Warranties",
+      "optional": true,
+      "guide": "Extra promises that both parties make"
+    },
+    {
+      "key": "dpa",
+      "label": "DPA",
+      "optional": true,
+      "guide": "The data processing agreement between the parties, if they have one, with its date"
+    },
+    {
+      "key": "governingLaw",
+      "label": "Governing Law",
+      "guide": "The state or country whose laws govern the agreement, e.g. Delaware"
+    },
+    {
+      "key": "chosenCourts",
+      "label": "Chosen Courts",
+      "guide": "The courts that hear disputes, e.g. the state and federal courts in New Castle County, Delaware"
+    },
+    {
+      "key": "modifications",
+      "label": "Modifications to the Standard Terms",
+      "optional": true,
+      "guide": "Changes to the standard terms, always as the complete text"
+    }
+  ]
+}

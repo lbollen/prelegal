@@ -1,0 +1,47 @@
+{
+  "template": "Pilot-Agreement.md",
+  "parties": ["Provider", "Customer"],
+  "alsoServesAs": "Order Form",
+  "fields": [
+    { "key": "product", "label": "Product", "guide": "The product that the Customer evaluates" },
+    {
+      "key": "effectiveDate",
+      "label": "Effective Date",
+      "type": "date",
+      "default": "today",
+      "guide": "When the agreement starts"
+    },
+    {
+      "key": "pilotPeriod",
+      "label": "Pilot Period",
+      "guide": "How long the evaluation lasts, e.g. 60 days"
+    },
+    {
+      "key": "fees",
+      "label": "Fees",
+      "optional": true,
+      "guide": "What the Customer pays for the pilot, if anything"
+    },
+    {
+      "key": "generalCapAmount",
+      "label": "General Cap Amount",
+      "guide": "The most either party can be liable for, as an amount or a formula, e.g. the fees paid in the 12 months before the claim"
+    },
+    {
+      "key": "governingLaw",
+      "label": "Governing Law",
+      "guide": "The state or country whose laws govern the agreement, e.g. Delaware"
+    },
+    {
+      "key": "chosenCourts",
+      "label": "Chosen Courts",
+      "guide": "The courts that hear disputes, e.g. the state and federal courts in New Castle County, Delaware"
+    },
+    {
+      "key": "modifications",
+      "label": "Modifications to the Standard Terms",
+      "optional": true,
+      "guide": "Changes to the standard terms, always as the complete text"
+    }
+  ]
+}

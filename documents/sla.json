@@ -1,0 +1,63 @@
+{
+  "template": "sla.md",
+  "parties": ["Provider", "Customer"],
+  "notes": "An SLA supplements a cloud service agreement. If the user has none yet, say so and mention that the Cloud Service Agreement can be drafted here too.",
+  "fields": [
+    {
+      "key": "agreement",
+      "label": "Agreement and Order Form",
+      "guide": "The existing cloud service agreement and order form between the same parties that this SLA belongs to, with their dates"
+    },
+    {
+      "key": "subscriptionPeriod",
+      "label": "Subscription Period",
+      "guide": "How long access lasts before it renews automatically, e.g. 1 year"
+    },
+    {
+      "key": "targetUptime",
+      "label": "Target Uptime",
+      "optional": true,
+      "guide": "The minimum availability per month, e.g. 99.9%"
+    },
+    {
+      "key": "uptimeCredit",
+      "label": "Uptime Credit",
+      "when": { "field": "targetUptime" },
+      "guide": "The credit the Customer gets when the Target Uptime is missed, e.g. 5% of the monthly fee"
+    },
+    {
+      "key": "scheduledDowntime",
+      "label": "Scheduled Downtime",
+      "optional": true,
+      "guide": "Planned maintenance that does not count as downtime, e.g. Sundays 02:00 to 04:00 UTC"
+    },
+    {
+      "key": "targetResponseTime",
+      "label": "Target Response Time",
+      "optional": true,
+      "guide": "How quickly the Provider responds to support requests, e.g. 4 business hours"
+    },
+    {
+      "key": "responseTimeCredit",
+      "label": "Response Time Credit",
+      "when": { "field": "targetResponseTime" },
+      "guide": "The credit the Customer gets when the Target Response Time is missed, e.g. $100 per missed request"
+    },
+    {
+      "key": "supportChannel",
+      "label": "Support Channel",
+      "when": { "field": "targetResponseTime" },
+      "guide": "Where the Customer sends support requests, e.g. support@acme.example"
+    },
+    {
+      "key": "modifications",
+      "label": "Modifications to the Standard Terms",
+      "optional": true,
+      "guide": "Changes to the standard terms, always as the complete text"
+    }
+  ],
+  "requireOneOf": {
+    "fields": ["targetUptime", "targetResponseTime"],
+    "message": "A Target Uptime or a Target Response Time is required."
+  }
+}

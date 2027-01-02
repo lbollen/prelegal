@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type SubmitEvent } from "react";
-import type { ChatMessage } from "@/lib/mnda/chat";
+import type { ChatMessage } from "@/lib/documents/chat";
 import { CONTROL, PrimaryButton } from "./fields";
 
 const MAX_MESSAGE_LENGTH = 4000;

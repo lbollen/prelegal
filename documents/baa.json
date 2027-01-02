@@ -1,0 +1,36 @@
+{
+  "template": "BAA.md",
+  "parties": ["Provider", "Company"],
+  "notes": "The Company is the healthcare organization (covered entity) whose protected health information (PHI) the Provider (business associate) handles. A BAA supplements another agreement between them.",
+  "fields": [
+    {
+      "key": "agreement",
+      "label": "Agreement",
+      "guide": "The existing agreement between the same parties that this document belongs to, with its name and date"
+    },
+    {
+      "key": "effectiveDate",
+      "label": "BAA Effective Date",
+      "type": "date",
+      "default": "today",
+      "guide": "When the agreement starts"
+    },
+    {
+      "key": "breachNotificationPeriod",
+      "label": "Breach Notification Period",
+      "guide": "How soon the Provider must report a breach to the Company, e.g. 5 business days"
+    },
+    {
+      "key": "limitations",
+      "label": "Limitations",
+      "optional": true,
+      "guide": "Limits on what the Provider may do with PHI: subcontracting, storing it outside the United States, de-identifying or aggregating it. None means that these are allowed"
+    },
+    {
+      "key": "modifications",
+      "label": "Modifications to the Standard Terms",
+      "optional": true,
+      "guide": "Changes to the standard terms, always as the complete text"
+    }
+  ]
+}
