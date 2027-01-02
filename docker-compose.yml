@@ -1,0 +1,9 @@
+name: prelegal
+services:
+  app:
+    build: .
+    # Only reachable from this computer, as there is no authentication yet.
+    ports: ["127.0.0.1:8000:8000"]
+    env_file:
+      - path: .env
+        required: false

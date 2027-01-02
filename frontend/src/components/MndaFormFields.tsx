@@ -23,7 +23,7 @@ function PartyFields({ title, party, form, errors, onChange }: Props & { title: 
   });
   return (
     <fieldset className="space-y-4">
-      <legend className="mb-3 text-lg font-semibold">{title}</legend>
+      <legend className="mb-3 text-lg font-semibold text-brand-navy">{title}</legend>
       <TextField label="Company" {...bind("company")} />
       <TextField label="Signatory name" {...bind("signatoryName")} />
       <TextField label="Signatory title" {...bind("signatoryTitle")} />
@@ -37,7 +37,7 @@ export function MndaFormFields(props: Props) {
   return (
     <div className="space-y-8">
       <fieldset className="space-y-4">
-        <legend className="mb-3 text-lg font-semibold">Agreement</legend>
+        <legend className="mb-3 text-lg font-semibold text-brand-navy">Agreement</legend>
         <TextAreaField
           label="Purpose"
           hint="How Confidential Information may be used"
