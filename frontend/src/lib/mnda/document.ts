@@ -1,4 +1,4 @@
-import { isValidYears, type MndaForm, type PartyDetails } from "./form";
+import { isRealDate, isValidYears, type MndaForm, type PartyDetails } from "./form";
 import { parseInline, type Inline, type StandardTerms } from "./standardTerms";
 
 export interface Choice {
@@ -58,9 +58,8 @@ function valueOr(value: string, placeholder: string): Inline {
 }
 
 export function formatDate(isoDate: string): string {
-  const date = new Date(`${isoDate}T00:00:00Z`);
-  if (Number.isNaN(date.getTime())) return "";
-  return date.toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" });
+  if (!isRealDate(isoDate)) return "";
+  return new Date(`${isoDate}T00:00:00Z`).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" });
 }
 
 function years(value: string): Inline {

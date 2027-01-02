@@ -13,7 +13,7 @@ COPY --from=ghcr.io/astral-sh/uv:0.14.0 /uv /usr/local/bin/uv
 WORKDIR /app/backend
 ENV PYTHONUNBUFFERED=1 UV_COMPILE_BYTECODE=1 UV_PYTHON_DOWNLOADS=never
 COPY backend/pyproject.toml backend/uv.lock ./
-RUN uv sync --locked --no-dev
+RUN uv sync --locked --no-dev --no-cache
 COPY backend/app ./app
 COPY --from=frontend /app/frontend/out /app/static
 RUN useradd --system app && mkdir /app/data && chown app /app/data

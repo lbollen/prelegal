@@ -1,4 +1,5 @@
 import { FONT_COVERAGE } from "./fontCoverage";
+import { US_STATES } from "./usStates";
 
 export interface PartyDetails {
   company: string;
@@ -9,7 +10,7 @@ export interface PartyDetails {
 
 export interface MndaForm {
   purpose: string;
-  /** ISO calendar date, as produced by `<input type="date">`. */
+  /** ISO calendar date: YYYY-MM-DD. */
   effectiveDate: string;
   mndaTerm: "fixed" | "untilTerminated";
   mndaTermYears: string;
@@ -31,15 +32,16 @@ const MAX_YEARS = 99;
 
 const REQUIRED_FIELD_LABELS = {
   purpose: "Purpose",
-  governingLaw: "Governing law",
   jurisdiction: "Jurisdiction",
 } as const;
 
+const PARTY_LABELS: Record<PartyKey, string> = { party1: "Party 1", party2: "Party 2" };
+
 const PARTY_FIELD_LABELS: Record<keyof PartyDetails, string> = {
-  company: "Company",
-  signatoryName: "Signatory name",
-  signatoryTitle: "Signatory title",
-  noticeAddress: "Notice address",
+  company: "company",
+  signatoryName: "signatory name",
+  signatoryTitle: "signatory title",
+  noticeAddress: "notice address",
 };
 
 // The signature block must stay on one page, so its contents are limited to
@@ -48,8 +50,8 @@ const MAX_PARTY_FIELD_LENGTH = 120;
 const MAX_NOTICE_ADDRESS_LENGTH = 200;
 const MAX_NOTICE_ADDRESS_LINES = 6;
 
-export const MIN_EFFECTIVE_DATE = "2000-01-01";
-export const MAX_EFFECTIVE_DATE = "2099-12-31";
+const MIN_EFFECTIVE_DATE = "2000-01-01";
+const MAX_EFFECTIVE_DATE = "2099-12-31";
 
 const emptyParty = (): PartyDetails => ({
   company: "",
@@ -58,7 +60,7 @@ const emptyParty = (): PartyDetails => ({
   noticeAddress: "",
 });
 
-function toIsoDate(date: Date): string {
+export function toIsoDate(date: Date): string {
   const month = String(date.getMonth() + 1).padStart(2, "0");
   const day = String(date.getDate()).padStart(2, "0");
   return `${date.getFullYear()}-${month}-${day}`;
@@ -80,6 +82,12 @@ export function createDefaultForm(today: Date): MndaForm {
     party1: emptyParty(),
     party2: emptyParty(),
   };
+}
+
+/** Whether this is an ISO date that exists, unlike 2027-02-30. */
+export function isRealDate(value: string): boolean {
+  const date = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(`${value}T`);
 }
 
 export function isValidYears(value: string): boolean {
@@ -106,8 +114,8 @@ function checkText(value: string, label: string): string | undefined {
   }
 }
 
-function checkPartyField(value: string, field: keyof PartyDetails): string | undefined {
-  const label = PARTY_FIELD_LABELS[field];
+function checkPartyField(value: string, party: PartyKey, field: keyof PartyDetails): string | undefined {
+  const label = `${PARTY_LABELS[party]} ${PARTY_FIELD_LABELS[field]}`;
   const isAddress = field === "noticeAddress";
   const maxLength = isAddress ? MAX_NOTICE_ADDRESS_LENGTH : MAX_PARTY_FIELD_LENGTH;
   const text = value.trim();
@@ -118,12 +126,16 @@ function checkPartyField(value: string, field: keyof PartyDetails): string | und
   return checkText(value, label);
 }
 
+function checkGoverningLaw(value: string): string | undefined {
+  if (!value.trim()) return "Governing law is required.";
+  if (!(US_STATES as readonly string[]).includes(value)) return "Governing law must be a US state.";
+}
+
 function checkEffectiveDate(value: string): string | undefined {
   if (!value) return "Effective date is required.";
-  const isRealDate = /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value));
   // ISO dates of equal length sort chronologically as strings.
-  if (!isRealDate || value < MIN_EFFECTIVE_DATE || value > MAX_EFFECTIVE_DATE) {
-    return "Enter a date with a year from 2000 to 2099.";
+  if (!isRealDate(value) || value < MIN_EFFECTIVE_DATE || value > MAX_EFFECTIVE_DATE) {
+    return "Effective date must be a real date from 2000 to 2099.";
   }
 }
 
@@ -137,22 +149,23 @@ export function validateForm(form: MndaForm): FormErrors {
   for (const path of Object.keys(REQUIRED_FIELD_LABELS) as (keyof typeof REQUIRED_FIELD_LABELS)[]) {
     set(path, checkText(form[path], REQUIRED_FIELD_LABELS[path]));
   }
+  set("governingLaw", checkGoverningLaw(form.governingLaw));
   set("effectiveDate", checkEffectiveDate(form.effectiveDate));
   for (const party of ["party1", "party2"] as const) {
     for (const field of Object.keys(PARTY_FIELD_LABELS) as (keyof PartyDetails)[]) {
-      set(`${party}.${field}`, checkPartyField(form[party][field], field));
+      set(`${party}.${field}`, checkPartyField(form[party][field], party, field));
     }
   }
   if (form.modifications.trim()) {
     set("modifications", checkText(form.modifications, "Modifications"));
   }
 
-  const yearsError = `Enter a whole number of years from 1 to ${MAX_YEARS}.`;
+  const yearsError = `must be a whole number of years from 1 to ${MAX_YEARS}.`;
   if (form.mndaTerm === "fixed" && !isValidYears(form.mndaTermYears)) {
-    errors.mndaTermYears = yearsError;
+    errors.mndaTermYears = `MNDA term ${yearsError}`;
   }
   if (form.confidentialityTerm === "fixed" && !isValidYears(form.confidentialityTermYears)) {
-    errors.confidentialityTermYears = yearsError;
+    errors.confidentialityTermYears = `Term of confidentiality ${yearsError}`;
   }
   return errors;
 }

@@ -8,7 +8,7 @@ The available documents are covered in the catalog.json file in the project root
 
 @catalog.json
 
-The overview above is the goal for V1. So far only the Mutual NDA is supported, through a form rather than AI chat; see Implementation status at the end.
+The overview above is the goal for V1. So far only the Mutual NDA is supported; see Implementation status at the end.
 
 ## Development process
 
@@ -56,20 +56,24 @@ Backend available at http://localhost:8000
 
 ## Implementation status
 
-Last updated after PL-4 (2 January 2027).
+Last updated after PL-5 (2 January 2027).
 
 Done:
 - **PL-2**: agreement templates in `templates/` and `catalog.json`
-- **PL-3**: Mutual NDA creator: form, live preview and PDF download, all in the browser
+- **PL-3**: Mutual NDA creator: live preview and PDF download, made in the browser
 - **PL-4**: V1 foundation:
-  - `backend/`: FastAPI app factory in `app/main.py`, with API routes in `app/routers/` under `/api`. Only `/api/health` exists
+  - `backend/`: FastAPI app factory in `app/main.py`, with API routes in `app/routers/` under `/api`
   - SQLite with an empty `users` table (`app/db.py`), recreated at every app start, so run only one worker
   - `frontend/`: placeholder login at `/` that accepts anything and sends nothing; NDA creator at `/nda/`, with no access control
   - Brand colours defined in `frontend/src/app/globals.css` as `brand-*`; the PDF does not use them
   - One Docker Compose service, used by the start and stop scripts. The Windows scripts have not been tested yet
+- **PL-5**: AI chat for the Mutual NDA, which replaced the form:
+  - `POST /api/chat` (`app/routers/chat.py`) is stateless: the client sends the conversation, form and validation errors, and gets a reply plus only the changed fields
+  - `app/llm.py` makes the LLM call for any document; `app/mnda.py` has the NDA fields and prompt
+  - The frontend owns validation (`frontend/src/lib/mnda/form.ts`) and decides what is missing and when the PDF can be downloaded
+  - Refreshing the page clears the chat. Tests never call the real model, so try prompt changes live
 
 Not built yet:
-- **PL-5**: AI chat for the Mutual NDA (there is no LLM code yet)
 - **PL-6**: the other document types
 - **PL-7**: real sign up and sign in, saved documents, visual polish
 
