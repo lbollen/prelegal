@@ -1,7 +1,16 @@
-import { useId, useState, type ReactNode } from "react";
+import { useId, useState, type ComponentProps, type ReactNode } from "react";
 
 const CONTROL =
-  "w-full rounded border border-zinc-300 bg-white px-3 py-2 text-sm focus:outline-2 focus:outline-blue-600 aria-invalid:border-red-600";
+  "w-full rounded border border-zinc-300 bg-white px-3 py-2 text-sm focus:outline-2 focus:outline-brand-blue aria-invalid:border-red-600";
+
+export function PrimaryButton(props: Omit<ComponentProps<"button">, "className">) {
+  return (
+    <button
+      {...props}
+      className="w-full rounded bg-brand-purple px-4 py-2.5 font-medium text-white hover:bg-brand-purple/90 disabled:cursor-not-allowed disabled:bg-zinc-400"
+    />
+  );
+}
 
 interface FieldProps {
   label: string;
@@ -50,7 +59,7 @@ function FieldShell({
       </label>
       {children}
       {(message || hint) && (
-        <p id={`${id}-note`} className={`mt-1 text-xs ${message ? "text-red-700" : "text-zinc-600"}`}>
+        <p id={`${id}-note`} className={`mt-1 text-xs ${message ? "text-red-700" : "text-brand-gray"}`}>
           {message ?? hint}
         </p>
       )}
@@ -63,7 +72,7 @@ export function TextField({
   min,
   max,
   ...props
-}: FieldProps & { type?: "text" | "date"; min?: string; max?: string }) {
+}: FieldProps & { type?: "text" | "date" | "email" | "password"; min?: string; max?: string }) {
   const { id, message, controlProps } = useFieldState(props);
   return (
     <FieldShell id={id} label={props.label} hint={props.hint} message={message}>
@@ -136,7 +145,7 @@ export function TermField({
     <fieldset className="space-y-2 text-sm">
       <legend className="mb-1 font-medium">{legend}</legend>
       <div className="flex items-center gap-2">
-        <input id={`${id}-fixed`} type="radio" name={id} checked={isFixed} onChange={() => onFixedChange(true)} />
+        <input id={`${id}-fixed`} type="radio" className="accent-brand-blue" name={id} checked={isFixed} onChange={() => onFixedChange(true)} />
         <label htmlFor={`${id}-fixed`}>Fixed number of years</label>
         <input
           type="number"
@@ -152,7 +161,7 @@ export function TermField({
         />
       </div>
       <div className="flex items-center gap-2">
-        <input id={`${id}-open`} type="radio" name={id} checked={!isFixed} onChange={() => onFixedChange(false)} />
+        <input id={`${id}-open`} type="radio" className="accent-brand-blue" name={id} checked={!isFixed} onChange={() => onFixedChange(false)} />
         <label htmlFor={`${id}-open`}>{alternativeLabel}</label>
       </div>
       {error && <p id={`${id}-error`} className="text-xs text-red-700">{error}</p>}
